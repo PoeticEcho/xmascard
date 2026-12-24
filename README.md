@@ -1,47 +1,43 @@
-# 🎄 산타의 크리스마스 편지 (xmascard)
+# North Pole · 산타의 크리스마스 편지
 
-북극 우체국(North Pole Post Office)에서 온 크리스마스 편지 카드입니다. 단일 `index.html` 안에 폰트·이미지·음악이 모두 들어 있는 정적 페이지라서 별도 빌드 없이 그대로 호스팅할 수 있습니다.
+![왼쪽 위 North Pole 로고로 이름과 영상을 설정할 수 있습니다.](assets/images/christmas-og.jpg)
 
-- 왼쪽 위 **North Pole** 로고를 누르면 받는 사람 이름과 영상 편지를 설정할 수 있습니다.
-- 선택한 영상은 서버에 올라가지 않고 그 기기에서만 재생됩니다.
-- 외부 요청 없이 오프라인에서도 열립니다.
+## 아이에게 보여주기 전에
+
+1. 아이에게 보여줄 기기에서 카드 주소를 엽니다. 처음 뜨는 부모님 안내에서 **설정 열기**를 누릅니다. 다음부터는 왼쪽 위 **North Pole** 로고를 누르세요.
+2. 받는 사람 이름을 적고 **내 기기에서 영상 선택**을 누릅니다. 준비한 영상이 없으면 기본 산타 인사가 나옵니다. 기본 인사로 돌아가려면 **영상 초기화**를 누릅니다.
+3. **완료** 또는 **전체화면**을 누르고 같은 탭을 아이에게 보여주세요. 아이가 봉투를 열고 **재생**을 누르면 시작합니다. 재생이 끝나면 전체화면이 풀리고 편지가 다시 봉투에 들어갑니다.
+
+이름과 영상은 새로고침하면 사라집니다. 영상은 선택한 기기에서만 재생됩니다. 카드 주소에 이름이나 영상이 포함되지 않습니다. 개인 영상은 GitHub에 올리지 마세요.
+
+브라우저는 부모님 안내 확인 여부만 기억합니다. 저장소가 차단되어 있거나 사이트 데이터를 지우면 안내가 다시 보일 수 있어요. 안내를 다시 보려면 봉투가 닫힌 상태에서 **North Pole → 부모님 안내 다시 보기**를 누르세요.
+
+처음부터 안내를 생략하려면 주소 끝에 `#card`를 붙입니다. 예를 들어 `https://santacard-mu.vercel.app/#card`입니다. 로고로 설정을 여는 기능은 그대로 유지됩니다. 링크 미리보기에는 설정 안내 이미지가 표시되므로 아이에게는 준비한 화면을 직접 보여주세요.
 
 ## 파일
 
-| 파일 | 설명 |
+| 위치 | 내용 |
 | --- | --- |
-| `index.html` | 카드 본체 (HTML + CSS + 인라인 스크립트, 폰트·이미지·오디오 내장) |
-| `christmas-og.jpg` | 공유용 OG 이미지 (1200×630, JPEG) |
+| `index.html` | 카드 화면, 안내 문구, 봉투와 썰매 SVG |
+| `assets/css/card.css` | 화면 배치와 장식, 모바일 스타일 |
+| `assets/js/card.js` | 첫 방문 안내, 이름과 영상 처리, 3D 회전, 재생 |
+| `assets/images/` | 가로·세로 배경, 봉투, 산타, 제목, 아이콘, 1200×630 공유 이미지 |
+| `assets/audio/envelope.mp3` | 봉투를 열 때 나는 짧은 종소리 |
+| `assets/fonts/` | Cormorant Garamond Italic과 SIL Open Font License |
+
+배경과 봉투는 같은 이름의 이미지 파일을 교체해 바꿀 수 있습니다. 영상 재생 형식과 전체화면 지원은 브라우저마다 다릅니다. 전체화면을 지원하지 않으면 브라우저 안에서 화면을 최대한 크게 채웁니다.
 
 ## 로컬에서 보기
 
 ```bash
-python3 -m http.server 8000
-# http://localhost:8000
+python3 -m http.server 8000 --bind 127.0.0.1
+# http://127.0.0.1:8000/
 ```
 
-## Vercel 배포
+## 배포 (Vercel)
 
-정적 사이트라 설정 없이 바로 배포됩니다.
+정적 사이트라 빌드 설정 없이 최상위 `index.html`과 `assets/`가 그대로 게시됩니다. GitHub 저장소 `PoeticEcho/xmascard`의 `main` 브랜치에 푸시하면 Vercel이 자동으로 배포합니다.
 
-```bash
-npx vercel        # 미리보기 배포
-npx vercel --prod # 프로덕션 배포
-```
-
-또는 Vercel 대시보드에서 **Add New → Project → Import Git Repository**로 이 저장소를 선택하고 Framework Preset을 **Other**, Root Directory를 기본값(`./`)으로 두면 됩니다.
-
-### 배포 후 할 일
-
-배포 도메인이 정해지면 `index.html`의 `og:image`와 `twitter:image`를 절대 주소로 바꿔 주세요. (현재는 상대 경로 `christmas-og.jpg`)
-
-```html
-<meta property="og:image" content="https://<배포 도메인>/christmas-og.jpg">
-<meta name="twitter:image" content="https://<배포 도메인>/christmas-og.jpg">
-```
-
-카카오톡·슬랙·X 등에 링크를 붙였을 때 미리보기 이미지가 뜨려면 절대 주소여야 합니다.
-
-## 라이선스
-
-내장 폰트는 각 폰트의 라이선스(SIL Open Font License 1.1 등, `index.html` 주석 참고)를 따릅니다.
+- 배포 주소: https://santacard-mu.vercel.app
+- `index.html`의 `og:image`·`twitter:image`는 배포 주소 기준 절대 주소(`https://santacard-mu.vercel.app/assets/images/christmas-og.jpg`)로 설정되어 있습니다.
+- 주소가 바뀌면 `og:url`, `canonical`, `og:image`, `twitter:image`의 도메인도 함께 바꿔 주세요. 카카오톡·슬랙·X 등에 링크를 붙였을 때 미리보기 이미지가 뜨려면 절대 주소여야 합니다. 일부 메신저는 이전 미리보기를 일정 시간 보관할 수 있습니다.
